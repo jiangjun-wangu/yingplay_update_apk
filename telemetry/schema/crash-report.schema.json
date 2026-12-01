@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/jiangjun-wangu/yingplay_update_apk/telemetry/schema/crash-report.schema.json",
+  "title": "影飞 崩溃报告",
+  "description": "由客户端 CrashReportStore.CrashReport.toJson() 产出，已在落盘与展示两处脱敏。字段与 android-mobile/src/main/java/com/yingplay/CrashReportStore.java 严格对应。",
+  "type": "object",
+  "required": [
+    "id",
+    "timestampMs",
+    "kind",
+    "screen",
+    "summary",
+    "fingerprint",
+    "appVersion",
+    "appVersionCode",
+    "edition",
+    "stackTrace",
+    "recentLogs"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "报告本地唯一标识，由时间戳与随机数组成，不含设备标识。"
+    },
+    "timestampMs": {
+      "type": "integer",
+      "description": "崩溃发生的 Unix 毫秒时间戳（本机时钟）。"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "java_exception",
+        "native_crash",
+        "low_memory",
+        "anr",
+        "manual_diagnostic"
+      ],
+      "description": "崩溃类型。java_exception=Java 未捕获异常；native_crash=Native 崩溃（来自 ApplicationExitInfo）；low_memory=系统因内存回收；anr=应用无响应；manual_diagnostic=用户手动触发的诊断快照，不是真实崩溃。"
+    },
+    "screen": {
+      "type": "string",
+      "description": "崩溃时所处页面名称，默认「未知页面」。"
+    },
+    "summary": {
+      "type": "string",
+      "description": "一句话摘要，通常是异常类型与消息首行，已脱敏。"
+    },
+    "fingerprint": {
+      "type": "string",
+      "description": "崩溃指纹，用于聚合同类崩溃。相同指纹应合并统计而非重复建文件。"
+    },
+    "appVersion": {
+      "type": "string",
+      "description": "应用版本名，如 1.0.3。"
+    },
+    "appVersionCode": {
+      "type": "integer",
+      "description": "应用版本号（整数）。"
+    },
+    "edition": {
+      "type": "string",
+      "description": "发行分支，如 android-mobile / android-tv。本仓库的采集只接收 android-mobile。"
+    },
+    "deviceModel": {
+      "type": "string",
+      "description": "设备型号（Build.MODEL）。"
+    },
+    "manufacturer": {
+      "type": "string",
+      "description": "设备厂商（Build.MANUFACTURER）。"
+    },
+    "board": {
+      "type": "string",
+      "description": "主板代号（Build.BOARD）。"
+    },
+    "hardware": {
+      "type": "string",
+      "description": "硬件名（Build.HARDWARE）。"
+    },
+    "abi": {
+      "type": "string",
+      "description": "主 ABI，如 arm64-v8a。"
+    },
+    "androidRelease": {
+      "type": "string",
+      "description": "Android 版本字符串，如 13。"
+    },
+    "sdkInt": {
+      "type": "integer",
+      "description": "Android API 级别。"
+    },
+    "memoryClassMb": {
+      "type": "integer",
+      "description": "应用可用的堆内存档位（MB），来自 ActivityManager.getMemoryClass()。"
+    },
+    "playbackSnapshot": {
+      "type": "string",
+      "description": "崩溃瞬间的播放状态快照：引擎、是否 prepared、HDR、分辨率等。不含播放地址。"
+    },
+    "stackTrace": {
+      "type": "string",
+      "maxLength": 12000,
+      "description": "异常堆栈或进程退出信息，已脱敏。长度上限 12000 字符。"
+    },
+    "recentLogs": {
+      "type": "string",
+      "description": "崩溃前最近 80 行操作日志，已脱敏。优先读取 oplogs/app.log 磁盘文件，因此崩溃重启后仍能还原。"
+    },
+    "submitted": {
+      "type": "boolean",
+      "description": "是否已提交（当前版本自动上报通道关闭，此字段恒为 false）。"
+    },
+    "dismissed": {
+      "type": "boolean",
+      "description": "用户是否已忽略该提示。"
+    },
+    "prompted": {
+      "type": "boolean",
+      "description": "是否已向用户展示过崩溃提示。"
+    },
+    "submittedIssueNumber": {
+      "type": "integer",
+      "description": "人工归档到 Issue 后的 Issue 编号，未归档为 0。"
+    },
+    "submittedIssueUrl": {
+      "type": "string",
+      "description": "人工归档到 Issue 后的链接，未归档为空串。"
+    }
+  },
+  "not": {
+    "description": "以下内容在任何情况下都不应出现在崩溃报告中。",
+    "anyOf": [
+      { "required": ["deviceId"] },
+      { "required": ["imei"] },
+      { "required": ["androidId"] },
+      { "required": ["advertisingId"] },
+      { "required": ["account"] },
+      { "required": ["cookie"] },
+      { "required": ["token"] }
+    ]
+  }
+}

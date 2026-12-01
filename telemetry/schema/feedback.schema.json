@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/jiangjun-wangu/yingplay_update_apk/telemetry/schema/feedback.schema.json",
+  "title": "影飞 使用建议",
+  "description": "由客户端 FeedbackStore.Entry.toJson() 产出，仅保存在设备本机，需用户主动复制导出。字段与 android-mobile/src/main/java/com/yingplay/FeedbackStore.java 严格对应。",
+  "type": "object",
+  "required": [
+    "id",
+    "timestampMs",
+    "category",
+    "content",
+    "appVersion",
+    "appVersionCode",
+    "edition"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "建议本地唯一标识，不含设备标识。"
+    },
+    "timestampMs": {
+      "type": "integer",
+      "description": "填写时间的 Unix 毫秒时间戳（本机时钟）。"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["feature", "bug", "experience", "content"],
+      "description": "建议分类。feature=功能建议；bug=问题反馈；experience=体验建议；content=内容相关。对应客户端中文标签：功能建议 / 问题反馈 / 体验建议 / 内容相关。"
+    },
+    "content": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "用户填写的建议正文，最多 2000 字。写入前经过脱敏，但正文由用户自行输入，无法保证其中不含敏感信息。"
+    },
+    "screen": {
+      "type": "string",
+      "description": "填写时所处页面名称。"
+    },
+    "appVersion": {
+      "type": "string",
+      "description": "填写时的应用版本名。"
+    },
+    "appVersionCode": {
+      "type": "integer",
+      "description": "填写时的应用版本号。"
+    },
+    "edition": {
+      "type": "string",
+      "description": "发行分支，如 android-mobile。"
+    },
+    "deviceModel": {
+      "type": "string",
+      "description": "设备型号。"
+    },
+    "manufacturer": {
+      "type": "string",
+      "description": "设备厂商。"
+    },
+    "androidRelease": {
+      "type": "string",
+      "description": "Android 版本字符串。"
+    },
+    "sdkInt": {
+      "type": "integer",
+      "description": "Android API 级别。"
+    }
+  },
+  "not": {
+    "description": "以下字段不应出现在建议记录中。",
+    "anyOf": [
+      { "required": ["deviceId"] },
+      { "required": ["imei"] },
+      { "required": ["androidId"] },
+      { "required": ["email"] },
+      { "required": ["phone"] }
+    ]
+  }
+}
